@@ -1,0 +1,20 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+
+  <PropertyGroup>
+    <OutputName>WebviewProcessBlockerSetup</OutputName>
+    <Platform>x64</Platform>
+    <MainProjectDir>$(MSBuildProjectDirectory)\..</MainProjectDir>
+    <PublishDir>$(MainProjectDir)\bin\Release\net10.0-windows\win-x64\publish</PublishDir>
+    <DefineConstants>$(DefineConstants);PublishDir=$(PublishDir);MainProjectDir=$(MainProjectDir)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+
+  <Target Name="PublishMainApp" BeforeTargets="PrepareForBuild">
+    <Exec Command="dotnet publish &quot;$(MainProjectDir)\WebviewProcessBlocker.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true" />
+  </Target>
+
+</Project>
